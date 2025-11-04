@@ -259,9 +259,16 @@ print(reduce(<span class="kw">lambda</span> a,b: a+b, nums))
             </table>
           </div></div>
           <div class="card"><div class="pad">
-            <h3>IDE ↔ Kernel (paddock inteligente)</h3>
-            <p><strong>Thonny</strong> para aprender (simple y sin ruido). <strong>VS Code</strong> con linters/formatters para “paradas en pits” rápidas. <strong>Jupyter</strong> combina celdas con un <strong>kernel</strong> ideal para exploración de datos (telemetría en tiempo real).</p>
-            <div class="callout f1"><strong>F1:</strong> Notebook = vuelta de instalación; script = stint de carrera; pruebas = simulador.</div>
+            <h3>Herramientas: IDEs, kernels y aplicaciones</h3>
+            <p><strong>IDEs más populares:</strong></p>
+            <ul>
+              <li><strong>VS&nbsp;Code:</strong> un entorno versátil con extensiones, linters y depurador integrado para escribir y probar código rápidamente.</li>
+              <li><strong>PyCharm:</strong> especializado en proyectos grandes y de desarrollo web; ofrece análisis de código profundo y soporte para frameworks como&nbsp;Django y&nbsp;Flask.</li>
+              <li><strong>Jupyter&nbsp;Notebooks/Lab:</strong> interfaz interactiva basada en celdas, fundamental en ciencia de datos e inteligencia artificial.</li>
+            </ul>
+            <p><strong>Relación con los kernels:</strong> el IDE actúa como la carrocería y el <em>kernel</em> como el motor que ejecuta tus instrucciones. En Jupyter puedes seleccionar un kernel de&nbsp;Python, R o Julia; el cuaderno es la interfaz y el kernel procesa el código.</p>
+            <p><strong>Relación con aplicaciones:</strong> VS&nbsp;Code y&nbsp;PyCharm permiten construir aplicaciones reales —por ejemplo, servicios web con&nbsp;Flask o&nbsp;Django— gracias a sus herramientas de depuración y gestión de proyectos. Jupyter se emplea para análisis exploratorio y prototipado de modelos de datos e&nbsp;IA que luego se migran a scripts o servicios para producción.</p>
+            <div class="callout f1"><strong>F1:</strong> VS&nbsp;Code y&nbsp;PyCharm son como el box donde se ajusta el monoplaza; el kernel es el motor que ruge bajo el capó.</div>
           </div></div>
         </div>
       </section>
@@ -339,25 +346,80 @@ print(<span class="st">"OK"</span>)
           <article class="card"><div class="ribbon"></div><div class="pad"><h3>Herencia & composición</h3><p>Reutiliza base o ensambla piezas. “Tiene‑un” y “es‑un” como módulos aerodinámicos.</p></div></article>
         </div>
 
-        <div class="card" style="margin-top:18px"><div class="pad">
-          <h3>ABC (clases abstractas): contratos claros</h3>
-          <div class="code"><button class="copy" onclick="copyCode(this)">Copiar</button><span class="lang">Python</span>
+        <div class="grid grid-3" style="margin-top:18px">
+          <article class="card"><div class="pad">
+            <h3>Herencia: extender un vehículo</h3>
+            <p>La herencia permite que una clase hija aproveche y amplíe el código de una clase padre. Como un monoplaza&nbsp;F1 que parte de un chasis base y le añade mejoras aerodinámicas.</p>
+            <div class="code"><button class="copy" onclick="copyCode(this)">Copiar</button><span class="lang">Python</span>
+<pre class="hl">
+<span class="kw">class</span> <span class="fn">Vehiculo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, marca):
+        self.marca = marca
+    <span class="kw">def</span> <span class="fn">acelerar</span>(self):
+        print(<span class="st">"Acelerando..."</span>)
+
+<span class="kw">class</span> <span class="fn">CocheF1</span>(Vehiculo):
+    <span class="kw">def</span> <span class="fn">activar_drs</span>(self):
+        print(<span class="st">"DRS activado"</span>)
+
+auto = <span class="fn">CocheF1</span>(<span class="st">"Ferrari"</span>)
+auto.acelerar()
+auto.activar_drs()
+</pre></div>
+            <div class="callout f1"><strong>F1:</strong> La clase base es el chasis; la subclase añade alerones y DRS.</div>
+          </div></article>
+          <article class="card"><div class="pad">
+            <h3>Encapsulamiento: proteger atributos</h3>
+            <p>El encapsulamiento oculta detalles internos y proporciona métodos seguros para acceder a ellos. Esto evita daños accidentales — como no tocar el motor sin permiso.</p>
+            <div class="code"><button class="copy" onclick="copyCode(this)">Copiar</button><span class="lang">Python</span>
+<pre class="hl">
+<span class="kw">class</span> <span class="fn">Motor</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self._rpm = 0
+        self.__temperatura = 90
+
+    <span class="kw">def</span> <span class="fn">encender</span>(self):
+        self._rpm = 1000
+
+    <span class="kw">@property</span>
+    <span class="kw">def</span> <span class="fn">temperatura</span>(self):
+        <span class="kw">return</span> self.__temperatura
+
+    <span class="kw">@temperatura.setter</span>
+    <span class="kw">def</span> <span class="fn">temperatura</span>(self, valor):
+        <span class="kw">if</span> 60 &lt; valor &lt; 130:
+            self.__temperatura = valor
+</pre></div>
+            <div class="callout bat"><strong>Batman:</strong> Usa getters/setters como contraseña de la Baticueva: solo abre cuando la temperatura es segura.</div>
+          </div></article>
+          <article class="card"><div class="pad">
+            <h3>Clases abstractas: contrato de pilotos</h3>
+            <p>Las clases abstractas definen métodos que las subclases deben implementar, asegurando un comportamiento consistente.</p>
+            <div class="code"><button class="copy" onclick="copyCode(this)">Copiar</button><span class="lang">Python</span>
 <pre class="hl">
 <span class="kw">from</span> abc <span class="kw">import</span> ABC, abstractmethod
 
-<span class="kw">class</span> <span class="fn">Sensor</span>(ABC):
+<span class="kw">class</span> <span class="fn">Piloto</span>(ABC):
     <span class="kw">@abstractmethod</span>
-    <span class="kw">def</span> <span class="fn">leer</span>(self): <span class="kw">...</span>
+    <span class="kw">def</span> <span class="fn">conducir</span>(self): ...
 
-<span class="kw">class</span> <span class="fn">SensorTemp</span>(Sensor):
-    <span class="kw">def</span> <span class="fn">leer</span>(self): <span class="kw">return</span> 26.4
+<span class="kw">class</span> <span class="fn">PilotoF1</span>(Piloto):
+    <span class="kw">def</span> <span class="fn">conducir</span>(self):
+        print(<span class="st">"Conduciendo monoplaza a 300 km/h"</span>)
 
-<span class="kw">def</span> <span class="fn">reporte</span>(s: Sensor): <span class="kw">return</span> f<span class="st">"Medición: {s.leer()}°C"</span>
+<span class="kw">class</span> <span class="fn">PilotoRally</span>(Piloto):
+    <span class="kw">def</span> <span class="fn">conducir</span>(self):
+        print(<span class="st">"Derrapando en grava y barro"</span>)
 
-print(<span class="fn">reporte</span>(<span class="fn">SensorTemp</span>()))
+<span class="kw">def</span> <span class="fn">prueba</span>(p: Piloto):
+    p.conducir()
+
+<span class="fn">prueba</span>(PilotoF1())
+<span class="fn">prueba</span>(PilotoRally())
 </pre></div>
-          <div class="callout f1"><strong>F1:</strong> La ABC es el reglamento técnico de la FIA: si no cumples, no sales a pista.</div>
-        </div></div>
+            <div class="callout f1"><strong>F1:</strong> La ABC es como el reglamento: cada piloto debe cumplir su rol.</div>
+          </div></article>
+        </div>
       </section>
 
       <!-- LIBRERÍAS -->
@@ -486,6 +548,8 @@ targets=[pygame.Rect(random.randrange(200,W-40),random.randrange(40,H-40),20,20)
             <!-- Comentario eliminado para mantener narrativa fluida -->
           </div></article>
         </div>
+        <p>En nuestra carrera de ingeniería, Python ha sido fundamental para desarrollar simuladores de sistemas dinámicos, analizar bases de datos experimentales y construir modelos predictivos de fallas. Estas experiencias demuestran la utilidad de dominar Python para resolver problemas complejos en el ámbito de datos e&nbsp;IA.</p>
+        <p>Para hacer este blog más didáctico y visual, complementa el texto con material multimedia. Por ejemplo, incluye un diagrama que muestre la herencia entre las clases <code>Vehiculo</code> y <code>CocheF1</code>, un GIF del mini‑juego de&nbsp;Pygame en acción, o los logos de librerías como&nbsp;NumPy, Pandas y Matplotlib.</p>
       </section>
 
       <!-- GLOSARIO -->
